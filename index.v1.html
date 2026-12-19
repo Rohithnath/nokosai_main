@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>NOKOSAI ✦ 残彩 — Solo Developer Portfolio &amp; Ecosystem</title>
+  
+  <!-- Technical SEO & Meta Tags -->
+  <meta name="description" content="Portfolio of the solo developer behind NOKOSAI (残彩). Showcasing chat.nokosai.com (ephemeral E2EE chat), yureiblog.com (tech & design essays), tools.nokosai.com (developer suite), @nokosai.dev, and @Yurei_Gameplay."/>
+  <meta name="keywords" content="NOKOSAI, solo developer, software engineer portfolio, chat.nokosai.com, yureiblog.com, tools.nokosai.com, nokosai.dev, Yurei_Gameplay, ephemeral chat, zero log, Japanese aesthetics, wabi sabi"/>
+  <meta name="robots" content="index, follow"/>
+  
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:site_name" content="NOKOSAI"/>
+  <meta property="og:title" content="NOKOSAI ✦ 残彩 — Solo Developer Portfolio &amp; Ecosystem"/>
+  <meta property="og:description" content="Solo software engineer crafting privacy-first platforms, zero-trace architectures, and minimalist digital tools. Featuring chat.nokosai.com, yureiblog.com, tools.nokosai.com, @nokosai.dev, and @Yurei_Gameplay."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://nokosai.com"/>
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono, Noto Sans JP -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "void-black": "#000000",
+            "graphite": "#141414",
+            "graphite-subtle": "#1A1A1A",
+            "ash-white": "#F5F5F2",
+            "smoke": "#8A8A8F",
+            "signal-red": "#FF2D3D",
+            "shard-pink": "#FF6B75",
+            "deep-red": "#B8001A",
+            "hairline": "rgba(245, 245, 242, 0.08)",
+            "hairline-hover": "rgba(255, 45, 61, 0.35)",
+            "primary": "#FF2D3D",
+            "primary-container": "#141414"
+          },
+          fontFamily: {
+            "display-lg": ["Space Grotesk", "sans-serif"],
+            "headline-lg": ["Space Grotesk", "sans-serif"],
+            "headline-md": ["Space Grotesk", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+            "kanji": ["Noto Sans JP", "Space Grotesk", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "NOKOSAI",
+      "alternateName": "残彩",
+      "jobTitle": "Independent Full-Stack Software Developer",
+      "url": "https://nokosai.com",
+      "sameAs": [
+        "https://www.instagram.com/nokosai.dev/",
+        "https://www.youtube.com/@Yurei_Gameplay/"
+      ],
+      "knowsAbout": [
+        "Distributed WebSockets",
+        "Zero-Log In-Memory Architectures",
+        "Client-Side Cryptography (Web Crypto API)",
+        "Dark Mode User Interfaces & Wabi-Sabi Aesthetics"
+      ]
+    }
+  }
+  </script>
+
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    /* Obsidian Bento Card */
+    .bento-card {
+      background: #141414;
+      border: 1px solid rgba(245, 245, 242, 0.08);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .bento-card:hover {
+      border-color: rgba(255, 45, 61, 0.3);
+      box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.8), 0 0 20px -8px rgba(255, 45, 61, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Signal Red Seal Badge */
+    .signal-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #FF2D3D;
+      color: #FF2D3D;
+      padding: 1px 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3;
+      border-radius: 2px;
+      letter-spacing: 0.08em;
+      background: rgba(255, 45, 61, 0.06);
+    }
+
+    /* Red Pulse Audio Waveform */
+    @keyframes signal-bounce {
+      0%, 100% { height: 3px; }
+      50% { height: 16px; }
+    }
+    .wave-bar-1 { animation: signal-bounce 1.1s ease-in-out infinite 0.1s; }
+    .wave-bar-2 { animation: signal-bounce 1.1s ease-in-out infinite 0.35s; }
+    .wave-bar-3 { animation: signal-bounce 1.1s ease-in-out infinite 0.5s; }
+    .wave-bar-4 { animation: signal-bounce 1.1s ease-in-out infinite 0.2s; }
+    .wave-bar-5 { animation: signal-bounce 1.1s ease-in-out infinite 0.45s; }
+
+    /* Custom Scrollbars */
+    pre::-webkit-scrollbar,
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 4px;
+      width: 4px;
+    }
+    pre::-webkit-scrollbar-thumb,
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(245, 245, 242, 0.15);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#000000] text-ash-white antialiased selection:bg-signal-red/20 selection:text-ash-white relative overflow-x-hidden min-h-screen flex flex-col font-body-md">
+
+  <!-- ========================================== -->
+  <!-- Subtle Monochromatic Void Shader Canvas    -->
+  <!-- ========================================== -->
+  <div class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-25">
+    <canvas id="shader-canvas-monochrome" style="display:block;width:100%;height:100%"></canvas>
+    <script>
+      (function() {
+        const canvas = document.getElementById('shader-canvas-monochrome');
+        function syncSize() {
+          const w = canvas.clientWidth  || window.innerWidth;
+          const h = canvas.clientHeight || window.innerHeight;
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width  = w;
+            canvas.height = h;
+          }
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+          new ResizeObserver(syncSize).observe(canvas);
+        }
+        syncSize();
+
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) return;
+        const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+        const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+
+vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+float snoise(vec2 v) {
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy) );
+  vec2 x0 = v -   i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod289(i);
+  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+  m = m*m;
+  m = m*m;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 ox = floor(x + 0.5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+  vec3 g;
+  g.x  = a0.x  * x0.x  + h.x  * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+
+void main() {
+  vec2 st = gl_FragCoord.xy / u_resolution.xy;
+  float aspect = u_resolution.x / u_resolution.y;
+  vec2 uv = st;
+  uv.x *= aspect;
+
+  float t = u_time * 0.04;
+  float n1 = snoise(uv * 1.0 + vec2(t * 0.1, -t * 0.08));
+  float n2 = snoise(uv * 1.8 - vec2(t * 0.05, t * 0.12) + n1 * 0.3);
+
+  vec3 voidBlack = vec3(0.0, 0.0, 0.0);
+  vec3 graphite = vec3(0.08, 0.08, 0.08);
+
+  vec3 color = mix(voidBlack, graphite, st.y * 0.6);
+  float w1 = smoothstep(-0.4, 0.8, n1);
+  color = mix(color, vec3(0.12, 0.12, 0.12), w1 * 0.35);
+
+  float vignette = smoothstep(1.3, 0.3, length((st - 0.5) * vec2(1.1, 0.95)));
+  color *= vignette;
+
+  gl_FragColor = vec4(color, 1.0);
+}`;
+        function cs(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        }
+        const prog = gl.createProgram();
+        gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        const pos = gl.getAttribLocation(prog, 'a_position');
+        gl.enableVertexAttribArray(pos);
+        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const uRes = gl.getUniformLocation(prog, 'u_resolution');
+
+        function render(t) {
+          syncSize();
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          if (uTime) gl.uniform1f(uTime, t * 0.001);
+          if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          requestAnimationFrame(render);
+        }
+        render(0);
+      })();
+    </script>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- TOP NAVIGATION BAR                         -->
+  <!-- ========================================== -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-[#000000]/90 backdrop-blur-md border-b border-[rgba(245,245,242,0.08)]">
+    <div class="flex justify-between items-center w-full px-5 md:px-12 max-w-[1400px] mx-auto h-16">
+      
+      <!-- Brand: Ensō Emblem + NOKOSAI 残彩 -->
+      <div class="flex items-center gap-3.5">
+        <a aria-label="NOKOSAI Home" class="flex items-center gap-2.5 group transition-opacity hover:opacity-90" href="#">
+          <div class="w-8 h-8 relative flex items-center justify-center">
+            <svg class="w-full h-full" fill="none" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="40" stroke="#F5F5F2" stroke-dasharray="210 40" stroke-linecap="round" stroke-width="4.5"></circle>
+              <circle cx="50" cy="50" fill="#FF2D3D" r="6"></circle>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display-lg font-bold tracking-wider text-ash-white text-base">NOKOSAI</span>
+            <span class="font-kanji text-xs text-smoke font-light tracking-widest">[残彩]</span>
+          </div>
+        </a>
+        <div class="hidden sm:inline-block h-3.5 w-[1px] bg-[rgba(245,245,242,0.12)]"></div>
+        <span class="hidden sm:inline font-mono text-[10px] tracking-widest text-smoke uppercase">
+          SOLO DEVELOPER PORTFOLIO
+        </span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] tracking-wider font-headline-md">
+        <a class="text-ash-white border-b-2 border-signal-red pb-1 transition-colors hover:text-white" href="#apps">
+          Apps <span class="text-[10px] text-smoke font-mono">制作物</span>
+        </a>
+        <a class="text-smoke hover:text-ash-white transition-colors" href="#channels">
+          Channels <span class="text-[10px] text-smoke/70 font-mono">発信</span>
+        </a>
+        <a class="text-smoke hover:text-ash-white transition-colors" href="#philosophy">
+          Philosophy <span class="text-[10px] text-smoke/70 font-mono">美学</span>
+        </a>
+        <a class="text-smoke hover:text-ash-white transition-colors" href="#stack">
+          Stack <span class="text-[10px] text-smoke/70 font-mono">技術</span>
+        </a>
+      </nav>
+
+      <!-- Trailing Action: Ambient Zen Sound & Quick Nav -->
+      <div class="flex items-center gap-3">
+        <!-- Ambient Zen Sound Toggle -->
+        <button id="zen-audio-toggle" aria-label="Toggle Zen Ambient Sound" title="Toggle Zen Atmosphere (Web Audio)" class="h-8 px-2.5 rounded bg-graphite border border-[rgba(245,245,242,0.1)] hover:border-signal-red/60 text-smoke hover:text-ash-white transition flex items-center gap-1.5 text-xs font-mono">
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 16px;">graphic_eq</span>
+          <span id="zen-audio-label" class="hidden sm:inline text-[11px]">Ambient: Off</span>
+          <!-- Active Wave Bars -->
+          <div id="zen-wave-bars" class="hidden items-end gap-0.5 h-3">
+            <span class="w-0.5 bg-signal-red wave-bar-1"></span>
+            <span class="w-0.5 bg-signal-red wave-bar-2"></span>
+            <span class="w-0.5 bg-signal-red wave-bar-3"></span>
+          </div>
+        </button>
+
+        <!-- Status Dot -->
+        <div class="hidden lg:flex items-center gap-2 font-mono text-[11px] text-smoke">
+          <span class="w-1.5 h-1.5 rounded-full bg-signal-red animate-pulse"></span>
+          <span>Independent Builder</span>
+        </div>
+
+        <!-- Launch Chat Anchor Button -->
+        <a class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-graphite border border-[rgba(245,245,242,0.1)] hover:border-signal-red/60 text-ash-white hover:text-white transition-all text-[12px] font-mono tracking-wider group" href="https://chat.nokosai.com" target="_blank" rel="noopener noreferrer">
+          <span>chat.nokosai.com</span>
+          <span class="text-signal-red group-hover:translate-x-0.5 transition-transform font-bold">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN CONTENT AREA                          -->
+  <!-- ========================================== -->
+  <main class="relative z-10 flex-grow pt-28 md:pt-36 pb-24 px-5 md:px-12 max-w-[1400px] mx-auto w-full">
+    
+    <!-- HERO INTRO: Solo Developer Identity -->
+    <section class="max-w-4xl mx-auto text-center mb-16 md:mb-20">
+      
+      <!-- Eyebrow Badge -->
+      <div class="inline-flex items-center gap-2.5 px-3.5 py-1 rounded border border-[rgba(245,245,242,0.08)] bg-graphite/70 backdrop-blur mb-6">
+        <span class="signal-seal">SOLO DEV</span>
+        <span class="font-mono text-[11px] text-smoke tracking-[0.2em] uppercase">
+          INDEPENDENT BUILDER // NOKOSAI 残彩
+        </span>
+      </div>
+
+      <!-- Main Title -->
+      <h1 class="font-display-lg text-3xl sm:text-5xl md:text-6xl tracking-tight text-ash-white font-semibold mb-6 leading-tight">
+        Architecting Zero-Trace Apps &amp;<br class="hidden sm:inline"/>
+        <span class="text-smoke font-normal text-2xl sm:text-4xl md:text-5xl">
+          Minimalist Digital Systems.
+        </span>
+      </h1>
+
+      <!-- Bio / Subtitle -->
+      <p class="font-body-md text-sm md:text-base text-smoke max-w-2xl mx-auto leading-relaxed mb-8">
+        I am a solo software engineer designing and building full-stack applications with an obsessive focus on client-side cryptography, in-memory volatile execution, dark-mode interfaces, and Japanese wabi-sabi aesthetics.
+      </p>
+
+      <!-- Quick Action Navigation Links -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <a class="px-5 py-2.5 rounded bg-signal-red hover:bg-shard-pink active:bg-deep-red text-white font-mono text-xs font-semibold transition-all flex items-center gap-2 tracking-wider shadow-sm" href="#apps">
+          <span class="material-symbols-outlined" style="font-size: 16px;">apps</span>
+          <span>Explore Developed Apps</span>
+          <span class="font-bold">↓</span>
+        </a>
+        <a class="px-5 py-2.5 rounded bg-graphite border border-[rgba(245,245,242,0.12)] hover:border-smoke/60 text-ash-white font-mono text-xs font-medium transition-all flex items-center gap-2 tracking-wider" href="https://www.instagram.com/nokosai.dev/" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 16px;">photo_camera</span>
+          <span>@nokosai.dev</span>
+          <span class="text-smoke text-[10px]">↗</span>
+        </a>
+        <a class="px-5 py-2.5 rounded bg-graphite border border-[rgba(245,245,242,0.12)] hover:border-smoke/60 text-ash-white font-mono text-xs font-medium transition-all flex items-center gap-2 tracking-wider" href="https://www.youtube.com/@Yurei_Gameplay/" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 16px;">sports_esports</span>
+          <span>@Yurei_Gameplay</span>
+          <span class="text-smoke text-[10px]">↗</span>
+        </a>
+      </div>
+
+      <!-- Portfolio Summary Badges -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-3xl mx-auto font-mono text-left">
+        <div class="p-3.5 rounded bg-graphite/60 border border-[rgba(245,245,242,0.08)]">
+          <div class="text-[10px] text-smoke tracking-wider uppercase mb-1 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">terminal</span>
+            <span>Software Apps</span>
+          </div>
+          <div class="text-sm font-semibold text-ash-white">3 Web Platforms</div>
+          <div class="text-[10px] text-smoke/80">Chat • Blog • Dev Tools</div>
+        </div>
+
+        <div class="p-3.5 rounded bg-graphite/60 border border-[rgba(245,245,242,0.08)]">
+          <div class="text-[10px] text-smoke tracking-wider uppercase mb-1 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">lock</span>
+            <span>Security Core</span>
+          </div>
+          <div class="text-sm font-semibold text-ash-white">Client-Side E2EE</div>
+          <div class="text-[10px] text-smoke/80">AES-256-GCM / Web Crypto</div>
+        </div>
+
+        <div class="p-3.5 rounded bg-graphite/60 border border-[rgba(245,245,242,0.08)]">
+          <div class="text-[10px] text-smoke tracking-wider uppercase mb-1 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">memory</span>
+            <span>Persistence</span>
+          </div>
+          <div class="text-sm font-semibold text-ash-white">0-Log Volatile RAM</div>
+          <div class="text-[10px] text-smoke/80">Strict TTL Vanishing Purge</div>
+        </div>
+
+        <div class="p-3.5 rounded bg-graphite/60 border border-[rgba(245,245,242,0.08)]">
+          <div class="text-[10px] text-smoke tracking-wider uppercase mb-1 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">videocam</span>
+            <span>Media &amp; Channels</span>
+          </div>
+          <div class="text-sm font-semibold text-ash-white">Dev &amp; Gaming</div>
+          <div class="text-[10px] text-smoke/80">Instagram &amp; YouTube</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- BENTO PORTAL GRID (Obsidian Signal Style)  -->
+    <!-- ========================================== -->
+    <div class="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5" id="apps">
+
+      <!-- ========================================== -->
+      <!-- BENTO 1: chat.nokosai.com (Flagship App)   -->
+      <!-- Spans 12 cols mobile, 6 tablet, 8 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-8 rounded-lg p-6 lg:p-8 flex flex-col justify-between">
+        <div>
+          <!-- Card Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-3">
+              <span class="signal-seal">FLAGSHIP APP</span>
+              <span class="font-mono text-ash-white font-medium text-sm md:text-base tracking-wide">chat.nokosai.com</span>
+              <span class="text-[11px] font-mono text-smoke px-2 py-0.5 rounded border border-[rgba(245,245,242,0.08)]">幽霊チャット</span>
+            </div>
+            <div class="flex items-center gap-2 font-mono text-[11px] text-smoke">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-signal-red animate-pulse"></span>
+              <span>Production Live</span>
+              <span class="text-smoke/30">|</span>
+              <span>60-Min Vanishing TTL</span>
+            </div>
+          </div>
+
+          <h2 class="font-headline-md text-xl md:text-2xl text-ash-white font-medium mb-2 tracking-tight">
+            Ephemeral Zero-Log Social Chat <span class="text-smoke text-sm font-normal ml-1 font-mono">// End-to-End Encrypted</span>
+          </h2>
+          <p class="font-body-sm text-sm text-smoke max-w-2xl mb-6 leading-relaxed">
+            A privacy-first ephemeral social space inspired by the ethereal and transient. Rooms are tagged by mood and exist for a maximum of 60 minutes before vanishing forever from volatile database RAM without leaving a single trace.
+          </p>
+
+          <!-- Tech Stack Tags -->
+          <div class="flex flex-wrap gap-2 mb-6 font-mono text-[11px]">
+            <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Django Channels</span>
+            <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Redis LRU Volatile</span>
+            <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Distributed WebSockets</span>
+            <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Client-Side Web Crypto API</span>
+            <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-signal-red">AES-256-GCM</span>
+          </div>
+
+          <!-- Static Architectural UI Showcase Card -->
+          <div class="rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] p-4 font-mono text-xs relative mb-6">
+            
+            <!-- Terminal Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[rgba(245,245,242,0.06)] text-[11px]">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-signal-red"></span>
+                <span class="text-ash-white font-medium">#late-night-sanctuary</span>
+                <span class="text-smoke text-[10px] px-1.5 py-0.2 rounded bg-graphite border border-[rgba(245,245,242,0.08)]">VANISHING ROOM</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-smoke/70 text-[10px]">ROOM TIMEOUT:</span>
+                <span class="text-signal-red font-semibold">00:59:42 [PURGE ACTIVE]</span>
+              </div>
+            </div>
+
+            <!-- Mood Environs Showcase -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-3.5 pb-2.5 border-b border-[rgba(245,245,242,0.06)]">
+              <span class="text-[10px] text-smoke uppercase mr-1">Curated Moods:</span>
+              <span class="px-2 py-0.5 rounded text-[10px] border border-signal-red bg-signal-red/10 text-ash-white">🌙 Late Night</span>
+              <span class="px-2 py-0.5 rounded text-[10px] border border-[rgba(245,245,242,0.08)] bg-graphite text-smoke">⚡ Charged</span>
+              <span class="px-2 py-0.5 rounded text-[10px] border border-[rgba(245,245,242,0.08)] bg-graphite text-smoke">🌧️ Melancholy</span>
+              <span class="px-2 py-0.5 rounded text-[10px] border border-[rgba(245,245,242,0.08)] bg-graphite text-smoke">💥 Chaotic</span>
+              <span class="px-2 py-0.5 rounded text-[10px] border border-[rgba(245,245,242,0.08)] bg-graphite text-smoke">🌌 Deep</span>
+            </div>
+
+            <!-- Architectural Mockup Messages -->
+            <div class="space-y-2.5 font-mono">
+              <div class="bg-graphite/70 border border-[rgba(245,245,242,0.06)] rounded p-2.5">
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-signal-red font-semibold">ghost_382</span>
+                    <span class="text-smoke text-[10px]">03:14 AM</span>
+                  </div>
+                  <span class="text-[9px] text-smoke/70 px-1 py-0.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.06)] flex items-center gap-1">
+                    <span class="material-symbols-outlined text-signal-red" style="font-size: 10px;">lock</span> AES-256-GCM / 0-LOG
+                  </span>
+                </div>
+                <p class="text-smoke text-[12px]">The city is quiet. All messages live purely in volatile Redis RAM.</p>
+              </div>
+
+              <div class="bg-graphite/70 border border-[rgba(245,245,242,0.06)] rounded p-2.5">
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-ash-white font-semibold">sakura_wanderer</span>
+                    <span class="text-smoke text-[10px]">03:15 AM</span>
+                  </div>
+                  <span class="text-[9px] text-smoke/70 px-1 py-0.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.06)] flex items-center gap-1">
+                    <span class="material-symbols-outlined text-signal-red" style="font-size: 10px;">lock</span> CLIENT-SIDE ENCRYPTED
+                  </span>
+                </div>
+                <p class="text-smoke text-[12px]">When the room timer reaches zero, every byte dissolves forever.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <span class="font-mono text-[11px] text-smoke tracking-wider uppercase">ARCHITECTURE // ZERO DISK LOGGING</span>
+          <a class="inline-flex items-center gap-2 px-4 py-2 rounded bg-signal-red hover:bg-shard-pink active:bg-deep-red text-white font-mono text-xs font-semibold transition-all shadow-sm" href="https://chat.nokosai.com" target="_blank" rel="noopener noreferrer">
+            <span>Launch chat.nokosai.com</span>
+            <span class="material-symbols-outlined" style="font-size: 15px;">north_east</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 2: yureiblog.com (Publication & Essays) -->
+      <!-- Spans 12 cols mobile, 6 tablet, 4 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-4 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="blog">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2.5">
+              <span class="signal-seal">PUBLICATION</span>
+              <span class="font-mono text-ash-white font-medium text-sm md:text-base">yureiblog.com</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke tracking-widest px-2 py-0.5 rounded border border-[rgba(245,245,242,0.08)]">幽霊帖</span>
+          </div>
+
+          <h2 class="font-headline-md text-xl text-ash-white font-medium mb-1">The Yūrei Dispatch</h2>
+          <p class="font-mono text-xs text-smoke mb-4">Essays on Software Architecture, Privacy &amp; Aesthetics</p>
+          
+          <p class="font-body-sm text-xs text-smoke mb-4 leading-relaxed">
+            A distraction-free digital publication exploring technical deep-dives into zero-log software architectures, cryptographic privacy, dark UI design systems, and Japanese wabi-sabi aesthetics.
+          </p>
+
+          <!-- Tech Stack Tags -->
+          <div class="flex flex-wrap gap-1.5 mb-5 font-mono text-[10px]">
+            <span class="px-2 py-0.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke">Edge Deployed</span>
+            <span class="px-2 py-0.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke">Markdown Engine</span>
+            <span class="px-2 py-0.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke">Zero Tracking</span>
+          </div>
+
+          <!-- Clickable Article Cards -->
+          <div class="space-y-2.5 mb-5 font-mono text-xs">
+            
+            <div class="article-open-trigger p-3 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] hover:border-signal-red/60 cursor-pointer transition group" data-article-id="1">
+              <div class="flex items-center justify-between text-[10px] text-smoke mb-1">
+                <span class="text-signal-red font-semibold uppercase">CRYPTOGRAPHY</span>
+                <span>5 min read</span>
+              </div>
+              <h3 class="text-xs text-ash-white group-hover:text-white font-medium leading-snug line-clamp-1">
+                The Architecture of Ephemerality: Why Data Should Die
+              </h3>
+            </div>
+
+            <div class="article-open-trigger p-3 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] hover:border-signal-red/60 cursor-pointer transition group" data-article-id="2">
+              <div class="flex items-center justify-between text-[10px] text-smoke mb-1">
+                <span class="text-signal-red font-semibold uppercase">DESIGN PHILOSOPHY</span>
+                <span>4 min read</span>
+              </div>
+              <h3 class="text-xs text-ash-white group-hover:text-white font-medium leading-snug line-clamp-1">
+                Wabi-Sabi in User Interface Design
+              </h3>
+            </div>
+
+            <div class="article-open-trigger p-3 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] hover:border-signal-red/60 cursor-pointer transition group" data-article-id="3">
+              <div class="flex items-center justify-between text-[10px] text-smoke mb-1">
+                <span class="text-signal-red font-semibold uppercase">ENGINEERING</span>
+                <span>8 min read</span>
+              </div>
+              <h3 class="text-xs text-ash-white group-hover:text-white font-medium leading-snug line-clamp-1">
+                Zero-Log Distributed WebSockets with Django &amp; Redis
+              </h3>
+            </div>
+
+            <div class="article-open-trigger p-3 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] hover:border-signal-red/60 cursor-pointer transition group" data-article-id="4">
+              <div class="flex items-center justify-between text-[10px] text-smoke mb-1">
+                <span class="text-signal-red font-semibold uppercase">UI/UX ART</span>
+                <span>6 min read</span>
+              </div>
+              <h3 class="text-xs text-ash-white group-hover:text-white font-medium leading-snug line-clamp-1">
+                The Aesthetics of Shadows: Designing Dark Interfaces
+              </h3>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2">
+          <span class="text-[10px] font-mono text-smoke/70">Click any essay above to view the preview drawer</span>
+          <a class="inline-flex items-center justify-between w-full text-smoke hover:text-ash-white font-mono text-xs transition-colors" href="https://yureiblog.com" target="_blank" rel="noopener noreferrer">
+            <span>Read on yureiblog.com -&gt;</span>
+            <span class="material-symbols-outlined text-signal-red" style="font-size: 15px;">north_east</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 3: tools.nokosai.com (Developer Suite) -->
+      <!-- Spans 12 cols mobile, 6 tablet, 6 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-6 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="tools">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2.5">
+              <span class="signal-seal">DEV SUITE</span>
+              <span class="font-mono text-ash-white font-medium text-sm md:text-base">tools.nokosai.com</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke tracking-widest px-2 py-0.5 rounded border border-[rgba(245,245,242,0.08)]">TOOLCHAIN</span>
+          </div>
+
+          <h2 class="font-headline-md text-xl text-ash-white font-medium mb-1">Developer Studio &amp; Utilities</h2>
+          <p class="font-mono text-xs text-smoke mb-3">Custom Toolchains for Systems &amp; Cryptography</p>
+          <p class="font-body-sm text-xs text-smoke mb-5 leading-relaxed">
+            A developer suite built to accelerate full-stack workflows. Features tools for payload sanitization, client-side cryptographic hashing, cluster telemetry, and synthetic prompt experimentation.
+          </p>
+
+          <!-- Module Pill Grid -->
+          <div class="grid grid-cols-2 gap-2 mb-5 font-mono text-[11px]">
+            <div class="px-3 py-2 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke flex items-center justify-between">
+              <span>Prompt Synth</span>
+              <span class="text-signal-red text-[10px]">Active</span>
+            </div>
+            <div class="px-3 py-2 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke flex items-center justify-between">
+              <span>Vector Sandbox</span>
+              <span class="text-smoke/60 text-[10px]">v1.4</span>
+            </div>
+            <div class="px-3 py-2 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke flex items-center justify-between">
+              <span>4-Bit Quantizer</span>
+              <span class="text-smoke/60 text-[10px]">FP8</span>
+            </div>
+            <div class="px-3 py-2 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-smoke flex items-center justify-between">
+              <span>Cluster Telemetry</span>
+              <span class="text-signal-red text-[10px]">Live</span>
+            </div>
+          </div>
+
+          <!-- Telemetry Sparkline -->
+          <div class="rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] p-3 mb-5">
+            <div class="flex justify-between items-center text-[11px] font-mono text-smoke mb-2">
+              <span>Edge Node Throughput</span>
+              <span class="text-signal-red font-medium">99.99% Uptime</span>
+            </div>
+            <div class="h-10 w-full flex items-end">
+              <svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 40">
+                <path d="M0,32 Q20,28 35,18 T65,22 T85,12 T100,16" fill="none" opacity="0.75" stroke="#F5F5F2" stroke-linecap="round" stroke-width="1.2"></path>
+                <circle cx="100" cy="16" fill="#FF2D3D" r="2.5"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <a class="inline-flex items-center justify-between w-full pt-2 text-smoke hover:text-ash-white font-mono text-xs transition-colors" href="https://tools.nokosai.com" target="_blank" rel="noopener noreferrer">
+          <span>Open tools.nokosai.com -&gt;</span>
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 15px;">north_east</span>
+        </a>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 4: Instagram (@nokosai.dev)         -->
+      <!-- Spans 12 cols mobile, 6 tablet, 3 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-3 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="channels">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2">
+              <span class="signal-seal">JOURNAL</span>
+              <span class="font-mono text-ash-white font-medium text-xs">Instagram</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke">@nokosai.dev</span>
+          </div>
+
+          <h2 class="font-headline-md text-base text-ash-white font-medium mb-1">Developer Journal</h2>
+          <p class="font-mono text-xs text-smoke mb-4">UI Experiments &amp; Build-in-Public</p>
+
+          <p class="font-body-sm text-xs text-smoke mb-4 leading-relaxed">
+            Visual logs of minimalist interface engineering, dark aesthetics, generative layouts, and software experiments as a solo builder.
+          </p>
+
+          <!-- Minimal Art Grid -->
+          <div class="grid grid-cols-3 gap-1.5 mb-5 p-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)]">
+            <div class="aspect-square rounded bg-[#141414] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>01</span>
+            </div>
+            <div class="aspect-square rounded bg-[#181818] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>02</span>
+            </div>
+            <div class="aspect-square rounded bg-[#111111] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>03</span>
+            </div>
+            <div class="aspect-square rounded bg-[#151515] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>04</span>
+            </div>
+            <div class="aspect-square rounded bg-[#1a1a1a] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>05</span>
+            </div>
+            <div class="aspect-square rounded bg-[#0f0f0f] border border-[rgba(245,245,242,0.04)] flex items-center justify-center p-1 text-[9px] font-mono text-smoke hover:border-signal-red/60 transition">
+              <span>06</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="inline-flex items-center justify-between w-full pt-2 text-smoke hover:text-ash-white font-mono text-xs transition-colors" href="https://www.instagram.com/nokosai.dev/" target="_blank" rel="noopener noreferrer">
+          <span>Follow @nokosai.dev -&gt;</span>
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 15px;">north_east</span>
+        </a>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 5: YouTube (@Yurei_Gameplay)        -->
+      <!-- Spans 12 cols mobile, 6 tablet, 3 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-3 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="youtube">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2">
+              <span class="signal-seal">CREATOR</span>
+              <span class="font-mono text-ash-white font-medium text-xs">YouTube</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke">@Yurei_Gameplay</span>
+          </div>
+
+          <h2 class="font-headline-md text-base text-ash-white font-medium mb-1">Gaming &amp; Creative Media</h2>
+          <p class="font-mono text-xs text-smoke mb-4">Official Gameplay &amp; Streams</p>
+
+          <p class="font-body-sm text-xs text-smoke mb-4 leading-relaxed">
+            Off-duty gaming walkthroughs, playthroughs, and creative media shared under the unified Yūrei (幽霊) brand motif.
+          </p>
+
+          <!-- Video Channel Preview Box -->
+          <div class="rounded overflow-hidden border border-[rgba(245,245,242,0.08)] bg-[#000000] mb-5">
+            <div class="h-28 w-full bg-graphite flex items-center justify-center relative">
+              <div class="w-10 h-10 rounded-full bg-[#000000] border border-[rgba(245,245,242,0.2)] text-ash-white flex items-center justify-center">
+                <span class="material-symbols-outlined text-signal-red" style="font-size: 20px; font-variation-settings: 'FILL' 1;">sports_esports</span>
+              </div>
+              <div class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/90 text-smoke font-mono text-[9px] border border-[rgba(245,245,242,0.08)]">
+                STREAMS
+              </div>
+            </div>
+            <div class="p-2.5 bg-graphite flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-medium text-ash-white line-clamp-1">Yūrei Gaming Streams</p>
+                <p class="font-mono text-[9px] text-smoke mt-0.5">Gameplay Walkthroughs</p>
+              </div>
+              <!-- Equalizer Wave -->
+              <div class="flex items-end gap-1 h-3.5 px-1">
+                <div class="w-0.5 bg-signal-red rounded-full wave-bar-1"></div>
+                <div class="w-0.5 bg-signal-red rounded-full wave-bar-2"></div>
+                <div class="w-0.5 bg-signal-red rounded-full wave-bar-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a class="inline-flex items-center justify-between w-full pt-2 text-smoke hover:text-ash-white font-mono text-xs transition-colors" href="https://www.youtube.com/@Yurei_Gameplay/" target="_blank" rel="noopener noreferrer">
+          <span>Watch @Yurei_Gameplay -&gt;</span>
+          <span class="material-symbols-outlined text-signal-red" style="font-size: 15px;">north_east</span>
+        </a>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 6: Philosophy & Wabi-Sabi Values    -->
+      <!-- Spans 12 cols mobile, 6 tablet, 6 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-6 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="philosophy">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2.5">
+              <span class="signal-seal">ETHOS</span>
+              <span class="font-mono text-ash-white font-medium text-sm md:text-base">Design Philosophy</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke tracking-widest px-2 py-0.5 rounded border border-[rgba(245,245,242,0.08)]">美学の根幹</span>
+          </div>
+
+          <h2 class="font-headline-md text-xl text-ash-white font-medium mb-1">Three Pillars of Quiet Craftsmanship</h2>
+          <p class="font-mono text-xs text-smoke mb-5">Principles guiding every system and line of code.</p>
+
+          <!-- 3 Pillars Cards -->
+          <div class="space-y-3">
+            
+            <!-- Pillar 1: Mujo -->
+            <div class="p-3.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)]">
+              <div class="flex items-baseline justify-between mb-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-signal-red font-semibold">01 / MUJŌ</span>
+                  <span class="text-xs font-medium text-ash-white">Ephemerality (無常)</span>
+                </div>
+                <span class="font-kanji text-sm text-smoke/40">無常</span>
+              </div>
+              <p class="font-body-sm text-xs text-smoke leading-relaxed">
+                Nothing in nature is permanent. Software should respect the transience of human discourse by prioritizing in-memory execution and automated data expiration.
+              </p>
+            </div>
+
+            <!-- Pillar 2: Seijaku -->
+            <div class="p-3.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)]">
+              <div class="flex items-baseline justify-between mb-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-signal-red font-semibold">02 / SEIJAKU</span>
+                  <span class="text-xs font-medium text-ash-white">Tranquility (静寂)</span>
+                </div>
+                <span class="font-kanji text-sm text-smoke/40">静寂</span>
+              </div>
+              <p class="font-body-sm text-xs text-smoke leading-relaxed">
+                Interfaces free from intrusive notifications, dark engagement patterns, and noisy alerts. Digital spaces designed for calm, focused contemplation.
+              </p>
+            </div>
+
+            <!-- Pillar 3: Yugen -->
+            <div class="p-3.5 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)]">
+              <div class="flex items-baseline justify-between mb-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-signal-red font-semibold">03 / YŪGEN</span>
+                  <span class="text-xs font-medium text-ash-white">Ethereal Grace (幽玄)</span>
+                </div>
+                <span class="font-kanji text-sm text-smoke/40">幽玄</span>
+              </div>
+              <p class="font-body-sm text-xs text-smoke leading-relaxed">
+                Deep pitch-black void surfaces, razor-sharp hairline borders, surgical bursts of red, and clean typography creating an architectural sense of depth.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="pt-4 mt-2 border-t border-[rgba(245,245,242,0.08)] flex items-center justify-between text-[11px] font-mono text-smoke">
+          <span>Wabi-Sabi Aesthetics</span>
+          <span class="text-ash-white">SOLO CRAFTSMANSHIP</span>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- BENTO 7: Core Technical Stack             -->
+      <!-- Spans 12 cols mobile, 6 tablet, 6 desktop  -->
+      <!-- ========================================== -->
+      <div class="bento-card col-span-1 md:col-span-6 lg:col-span-6 rounded-lg p-6 lg:p-8 flex flex-col justify-between" id="stack">
+        <div>
+          <!-- Card Header -->
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-[rgba(245,245,242,0.08)]">
+            <div class="flex items-center gap-2.5">
+              <span class="signal-seal">STACK</span>
+              <span class="font-mono text-ash-white font-medium text-sm md:text-base">Engineering Stack</span>
+            </div>
+            <span class="text-[10px] font-mono text-smoke tracking-widest px-2 py-0.5 rounded border border-[rgba(245,245,242,0.08)]">SYSTEMS</span>
+          </div>
+
+          <h2 class="font-headline-md text-xl text-ash-white font-medium mb-1">Technologies &amp; Architecture</h2>
+          <p class="font-mono text-xs text-smoke mb-5">Full-stack tools utilized across developed platforms.</p>
+
+          <div class="space-y-4">
+            <!-- Systems & Backend -->
+            <div>
+              <div class="text-[11px] font-mono text-smoke uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">dns</span>
+                <span>Backend &amp; Distributed Systems</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Python</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Django 6</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Django Channels</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Redis (RAM-Only)</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">WebSockets</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">PostgreSQL</span>
+              </div>
+            </div>
+
+            <!-- Cryptography & Privacy -->
+            <div>
+              <div class="text-[11px] font-mono text-smoke uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">security</span>
+                <span>Cryptography &amp; Security</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Web Crypto API</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">AES-256-GCM</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">ECDH Key Exchange</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-signal-red">Zero-Log Architecture</span>
+              </div>
+            </div>
+
+            <!-- Frontend & Aesthetics -->
+            <div>
+              <div class="text-[11px] font-mono text-smoke uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-signal-red" style="font-size: 14px;">palette</span>
+                <span>Frontend &amp; Creative Technology</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">TypeScript / JavaScript</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Tailwind CSS</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">WebGL GLSL Shaders</span>
+                <span class="px-2.5 py-1 rounded bg-[#000000] border border-[rgba(245,245,242,0.08)] text-ash-white">Web Audio API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 mt-2 border-t border-[rgba(245,245,242,0.08)] flex items-center justify-between text-[11px] font-mono text-smoke">
+          <span>Full-Stack Engineering</span>
+          <span class="text-ash-white">PRODUCTION TESTED</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- ARTICLE MODAL DRAWER                       -->
+  <!-- ========================================== -->
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-200" id="article-modal">
+    <div class="bento-card max-w-3xl w-full max-h-[85vh] rounded-lg p-6 md:p-8 flex flex-col justify-between overflow-hidden shadow-2xl border border-[rgba(245,245,242,0.15)] relative">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-[rgba(245,245,242,0.08)] mb-5">
+        <div class="flex items-center gap-3">
+          <span class="signal-seal" id="modal-tag">ESSAY</span>
+          <span class="text-xs font-mono text-smoke" id="modal-read-time">5 min read</span>
+        </div>
+        <button id="modal-close-btn" aria-label="Close Modal" class="w-8 h-8 rounded bg-graphite border border-[rgba(245,245,242,0.1)] hover:border-signal-red text-smoke hover:text-ash-white transition flex items-center justify-center">
+          <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="overflow-y-auto custom-scrollbar pr-2 flex-grow space-y-4" id="modal-content">
+        <h2 class="font-headline-lg text-xl md:text-2xl text-ash-white font-medium" id="modal-title"></h2>
+        <div class="text-xs font-mono text-smoke" id="modal-author">By NOKOSAI // yureiblog.com</div>
+        <div class="font-body-md text-sm text-smoke leading-relaxed space-y-3 pt-2" id="modal-body-text"></div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="pt-4 mt-4 border-t border-[rgba(245,245,242,0.08)] flex items-center justify-between font-mono text-xs text-smoke">
+        <span class="text-[11px]">Published on yureiblog.com</span>
+        <a id="modal-external-link" href="https://yureiblog.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ash-white hover:text-signal-red transition-colors">
+          <span>Read on Yūrei Blog</span>
+          <span class="material-symbols-outlined" style="font-size: 14px;">north_east</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MINIMALIST OBSIDIAN FOOTER                 -->
+  <!-- ========================================== -->
+  <footer class="w-full bg-[#000000] border-t border-[rgba(245,245,242,0.08)] relative z-10 mt-auto py-12">
+    <div class="w-full max-w-[1400px] mx-auto px-5 md:px-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 pb-10 border-b border-[rgba(245,245,242,0.08)]">
+        
+        <!-- Col 1: Developer Info -->
+        <div class="md:col-span-1">
+          <a aria-label="NOKOSAI" class="flex items-center gap-2 mb-3" href="#">
+            <div class="w-6 h-6 relative flex items-center justify-center">
+              <svg class="w-full h-full" fill="none" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="#F5F5F2" stroke-dasharray="210 40" stroke-linecap="round" stroke-width="5"></circle>
+                <circle cx="50" cy="50" fill="#FF2D3D" r="6"></circle>
+              </svg>
+            </div>
+            <span class="font-display-lg font-bold text-sm tracking-wider text-ash-white">NOKOSAI</span>
+            <span class="font-kanji text-xs text-smoke font-light">[残彩]</span>
+          </a>
+          <p class="font-body-sm text-xs text-smoke leading-relaxed mb-4">
+            Solo software engineer portfolio. Building privacy-focused, zero-trace web applications and quiet dark-mode systems.
+          </p>
+          <div class="inline-flex items-center gap-2 font-mono text-[10px] text-smoke px-2 py-1 rounded bg-graphite border border-[rgba(245,245,242,0.08)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal-red"></span>
+            <span>Independent Full-Stack Builder</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Developed Platforms -->
+        <div>
+          <h4 class="font-mono text-xs text-ash-white uppercase tracking-wider mb-3">Developed Apps</h4>
+          <ul class="space-y-2 font-mono text-xs text-smoke">
+            <li><a class="hover:text-ash-white transition-colors" href="https://chat.nokosai.com" target="_blank" rel="noopener noreferrer">chat.nokosai.com ↗</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="https://yureiblog.com" target="_blank" rel="noopener noreferrer">yureiblog.com ↗</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="https://tools.nokosai.com" target="_blank" rel="noopener noreferrer">tools.nokosai.com ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Media & Channels -->
+        <div>
+          <h4 class="font-mono text-xs text-ash-white uppercase tracking-wider mb-3">Channels &amp; Media</h4>
+          <ul class="space-y-2 font-mono text-xs text-smoke">
+            <li><a class="hover:text-ash-white transition-colors" href="https://www.instagram.com/nokosai.dev/" target="_blank" rel="noopener noreferrer">Instagram: @nokosai.dev ↗</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="https://www.youtube.com/@Yurei_Gameplay/" target="_blank" rel="noopener noreferrer">YouTube: @Yurei_Gameplay ↗</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="#philosophy">Design Philosophy</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="#stack">Engineering Stack</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Architecture & Ethos -->
+        <div>
+          <h4 class="font-mono text-xs text-ash-white uppercase tracking-wider mb-3">Engineering Ethos</h4>
+          <ul class="space-y-2 font-mono text-xs text-smoke">
+            <li><a class="hover:text-ash-white transition-colors" href="#philosophy">Mujō (Ephemerality / 無常)</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="#philosophy">Seijaku (Tranquility / 静寂)</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="#philosophy">Yūgen (Ethereal Grace / 幽玄)</a></li>
+            <li><a class="hover:text-ash-white transition-colors" href="#stack">Zero-Log Architecture</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-smoke">
+        <div>
+          © 2026 NOKOSAI (残彩) • SOLO DEVELOPER PORTFOLIO
+        </div>
+        <div class="text-[11px] text-smoke/80 text-center sm:text-right">
+          Step into the shadows. Connect in the moment. Leave no trace.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT: Modal & Ambient Audio Handlers -->
+  <!-- ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // ------------------------------------------
+      // 1. Articles Data & Modal Reader
+      // ------------------------------------------
+      const articlesData = {
+        '1': {
+          tag: 'CRYPTOGRAPHY & DESIGN',
+          readTime: '5 min read',
+          title: 'The Architecture of Ephemerality: Why Data Should Die',
+          body: `
+            <p>Modern internet architecture was designed under an unspoken obsession: permanent accumulation. Every message, log, tap, and interaction is systematically transcribed into disk-backed databases, duplicated across geo-replicated clusters, and stored indefinitely.</p>
+            
+            <p>At <strong>NOKOSAI</strong>, we propose an architectural reversal: data impermanence as a core design virtue.</p>
+            
+            <div class="p-3 bg-[#000000] rounded border border-[rgba(245,245,242,0.08)] my-3 font-mono text-xs">
+              <code>&gt; policy.enforce("MEMORY_ONLY_VOLATILE");</code><br/>
+              <code>&gt; ttl.assign(room_id, 3600); // hard expire after 60 mins</code><br/>
+              <code>&gt; disk.write = DISABLE; // zero audit trails</code>
+            </div>
+
+            <p>When conversations are guaranteed to disappear forever, human psychology fundamentally shifts. The anxiety of perpetual surveillance evaporates. Like spoken words on a quiet Kyoto night, discourse returns to its natural, fleeting essence.</p>
+          `
+        },
+        '2': {
+          tag: 'DESIGN PHILOSOPHY',
+          readTime: '4 min read',
+          title: 'Wabi-Sabi in User Interface Design',
+          body: `
+            <p>Wabi-sabi (侘寂) is the traditional Japanese aesthetic centered on the acceptance of transience and imperfection. In a modern web landscape dominated by sterile uniformity, vibrant neon gradients, and loud engagement badges, wabi-sabi offers an oasis of silence.</p>
+            
+            <p>Translating this into user interface engineering requires strict discipline:</p>
+            
+            <ul class="list-disc pl-5 space-y-2 font-mono text-xs text-smoke">
+              <li><strong class="text-ash-white">Void Black Canvas (#000000):</strong> Negative space is structural, not empty.</li>
+              <li><strong class="text-ash-white">Monolithic Typography:</strong> Clear, neutral grotesque fonts (Space Grotesk & Inter) delivering objective information without decorative noise.</li>
+              <li><strong class="text-ash-white">Signal Focus:</strong> Restricting vibrant color (Signal Red #FF2D3D) to less than 8% of the surface to eliminate cognitive fatigue.</li>
+            </ul>
+          `
+        },
+        '3': {
+          tag: 'ENGINEERING',
+          readTime: '8 min read',
+          title: 'Zero-Log Distributed WebSockets with Django & Redis',
+          body: `
+            <p>Building real-time communication systems that never touch a hard disk requires rethinking the backend stack from ground zero.</p>
+            
+            <p>In standard architectures, messages traverse ingress proxies, database ORMs, logging middlewares, and persistent message brokers before arriving at the client. At each step, unencrypted traces are written to disk logs.</p>
+            
+            <p>Our solution couples <strong>Django Channels</strong> with isolated <strong>volatile-lru Redis clusters</strong> running strictly in memory. Rooms are assigned dynamic cryptographic channel keys negotiated entirely on the client side via the Web Crypto API.</p>
+            
+            <div class="p-3 bg-[#000000] rounded border border-[rgba(245,245,242,0.08)] my-3 font-mono text-xs">
+              <code>async def broadcast_ephemeral_payload(channel, ciphertext):</code><br/>
+              <code>&nbsp;&nbsp;&nbsp;&nbsp;await redis.publish(channel, ciphertext)</code><br/>
+              <code>&nbsp;&nbsp;&nbsp;&nbsp;# Zero logging hooks; buffer flushes immediately</code>
+            </div>
+            
+            <p>When a room expires, Redis drops all channel keys, discarding all memory allocations.</p>
+          `
+        },
+        '4': {
+          tag: 'UI/UX ART',
+          readTime: '6 min read',
+          title: 'The Aesthetics of Shadows: Designing Dark Interfaces',
+          body: `
+            <p>In Jun\'ichirō Tanizaki\'s seminal 1933 essay <em>In Praise of Shadows</em> (陰翳礼讃), he observes that Japanese architecture finds beauty not in brightness, but in the subtle gradations of shadow and light.</p>
+            
+            <p>Most "dark mode" implementations today simply invert white backgrounds to washed-out grays (#1e1e1e). This yields muddy contrast without true depth.</p>
+            
+            <p>In the <strong>Obsidian Signal</strong> theme, we treat Pitch Black (#000000) as the infinite void. Elevation is constructed through razor-sharp hairline borders (<code class="text-ash-white">rgba(245,245,242,0.08)</code>) and acute chromatic signals, allowing the interface to feel grounded, calm, and architecturally deliberate.</p>
+          `
+        }
+      };
+
+      const articleModal = document.getElementById('article-modal');
+      const modalTag = document.getElementById('modal-tag');
+      const modalReadTime = document.getElementById('modal-read-time');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBodyText = document.getElementById('modal-body-text');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      document.querySelectorAll('.article-open-trigger').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-article-id');
+          const data = articlesData[id];
+          if (!data || !articleModal) return;
+
+          modalTag.textContent = data.tag;
+          modalReadTime.textContent = data.readTime;
+          modalTitle.textContent = data.title;
+          modalBodyText.innerHTML = data.body;
+
+          articleModal.classList.remove('opacity-0', 'pointer-events-none');
+        });
+      });
+
+      if (modalCloseBtn && articleModal) {
+        modalCloseBtn.addEventListener('click', () => {
+          articleModal.classList.add('opacity-0', 'pointer-events-none');
+        });
+        articleModal.addEventListener('click', (e) => {
+          if (e.target === articleModal) {
+            articleModal.classList.add('opacity-0', 'pointer-events-none');
+          }
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (articleModal) articleModal.classList.add('opacity-0', 'pointer-events-none');
+        }
+      });
+
+      // ------------------------------------------
+      // 2. Zen Sound Atmosphere (Web Audio API)
+      // ------------------------------------------
+      const audioToggle = document.getElementById('zen-audio-toggle');
+      const audioLabel = document.getElementById('zen-audio-label');
+      const waveBars = document.getElementById('zen-wave-bars');
+      
+      let audioCtx = null;
+      let isPlaying = false;
+      let oscNodes = [];
+      let masterGain = null;
+
+      function toggleZenAudio() {
+        if (!isPlaying) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            masterGain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 3);
+            masterGain.connect(audioCtx.destination);
+
+            // Meditative chord: F#2, C#3, A#3 (Deep Zen ambient drone)
+            const freqs = [92.5, 138.59, 233.08];
+            oscNodes = freqs.map((f, idx) => {
+              const osc = audioCtx.createOscillator();
+              const oscGain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+              osc.detune.setValueAtTime(idx * 3 - 3, audioCtx.currentTime);
+              
+              oscGain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+              osc.connect(oscGain);
+              oscGain.connect(masterGain);
+              osc.start();
+              return osc;
+            });
+
+            isPlaying = true;
+            if (audioLabel) audioLabel.textContent = 'Ambient: On';
+            if (waveBars) {
+              waveBars.classList.remove('hidden');
+              waveBars.classList.add('flex');
+            }
+          } catch(err) {
+            console.error('AudioContext error:', err);
+          }
+        } else {
+          if (masterGain && audioCtx) {
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1);
+            setTimeout(() => {
+              oscNodes.forEach(o => o.stop());
+              oscNodes = [];
+              if (audioCtx) audioCtx.close();
+              isPlaying = false;
+              if (audioLabel) audioLabel.textContent = 'Ambient: Off';
+              if (waveBars) {
+                waveBars.classList.add('hidden');
+                waveBars.classList.remove('flex');
+              }
+            }, 1000);
+          }
+        }
+      }
+
+      if (audioToggle) {
+        audioToggle.addEventListener('click', toggleZenAudio);
+      }
+
+    });
+  </script>
+
+</body>
+</html>

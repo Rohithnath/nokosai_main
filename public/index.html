@@ -6,8 +6,10 @@
   <title>NOKOSAI (ノコサイ) — Private chat & blog | nokosai.com</title>
   <meta name="description" content="NOKOSAI (ノコサイ) is a small independent studio. Home of chat.nokosai.com — end-to-end encrypted chat that is never saved — and blogs.nokosai.com.">
   <link rel="canonical" href="https://nokosai.com/">
-  <link rel="icon" type="image/webp" href="/assets/logo.webp">
-  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="application-name" content="NOKOSAI">
+  <meta name="author" content="NOKOSAI">
   <meta name="theme-color" content="#000000">
 
   <meta property="og:site_name" content="NOKOSAI">
@@ -15,8 +17,15 @@
   <meta property="og:description" content="Encrypted chat that is never saved, and a blog. Built independently.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nokosai.com/">
-  <meta property="og:image" content="https://nokosai.com/assets/logo.png">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://nokosai.com/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NOKOSAI logo with the line: Your chat is never saved.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOKOSAI (ノコサイ)">
+  <meta name="twitter:description" content="Encrypted chat that is never saved, and a blog. Built independently.">
+  <meta name="twitter:image" content="https://nokosai.com/assets/og.jpg">
 
   <script type="application/ld+json">
   {
@@ -47,17 +56,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/assets/logo-680.webp" imagesrcset="/assets/logo-360.webp 360w, /assets/logo-680.webp 680w" imagesizes="(max-width: 500px) 68vw, 340px" fetchpriority="high">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"></noscript>
 
   <style>
     :root {
       --bg: #000;
-      --card: #0d0d10;
+      --card: rgba(12,12,16,.9);
       --line: rgba(245,245,242,.09);
       --text: #f5f5f2;
-      --muted: #9a9a9f;
+      --muted: #9d9da3;
       --red: #ff2d3d;
       --red-soft: rgba(255,45,61,.14);
+      --ease: cubic-bezier(.22,.61,.36,1);
     }
     * { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; }
@@ -65,88 +77,215 @@
       background: var(--bg); color: var(--text);
       font: 16px/1.6 "Space Grotesk", system-ui, sans-serif;
       min-height: 100vh; display: flex; flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
-    .mono { font-family: "JetBrains Mono", monospace; }
-    .jp { font-family: "Noto Sans JP", sans-serif; }
-    .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace; }
+    .jp { font-family: "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", "Meiryo", sans-serif; }
+    .wrap { width: min(1120px, 100% - 48px); margin-inline: auto; position: relative; z-index: 2; }
 
-    header { border-bottom: 1px solid var(--line); }
+    /* ---------- background ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .ink {
+      background:
+        radial-gradient(60% 45% at 50% 110%, rgba(255,45,61,.16), transparent 70%),
+        radial-gradient(40% 35% at 15% 20%, rgba(245,245,242,.05), transparent 70%),
+        radial-gradient(35% 30% at 90% 35%, rgba(255,120,150,.05), transparent 70%);
+      animation: breathe 12s ease-in-out infinite alternate;
+      will-change: opacity;
+    }
+    @keyframes breathe { from { opacity: .7; } to { opacity: 1; } }
+    #petals { width: 100%; height: 100%; display: block; }
+
+    /* ---------- header ---------- */
+    header { position: relative; z-index: 3; border-bottom: 1px solid var(--line); background: rgba(0,0,0,.55); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .18em; }
     .brand img { width: 30px; height: 30px; }
     .brand small { font-weight: 400; letter-spacing: .1em; color: var(--muted); font-size: 11px; }
-    nav { display: flex; gap: 24px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    nav { display: flex; gap: 26px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    nav a { position: relative; transition: color .3s; }
+    nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px; background: var(--red); transition: right .4s var(--ease); }
     nav a:hover { color: var(--text); }
+    nav a:hover::after { right: 0; }
 
-    .hero { text-align: center; padding: 72px 0 56px; position: relative; }
-    .hero img {
-      width: min(340px, 70vw); height: auto; display: block; margin: 0 auto -12px;
-      filter: drop-shadow(0 0 40px rgba(255,45,61,.18));
+    /* ---------- hero ---------- */
+    .hero { min-height: calc(100vh - 64px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 0 90px; position: relative; }
+    .logo-wrap { width: min(340px, 68vw); aspect-ratio: 1; margin-bottom: -18px; position: relative; will-change: transform; }
+    .logo-wrap::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,45,61,.22), transparent 65%); animation: glow 6s ease-in-out infinite alternate; will-change: opacity; }
+    .logo-wrap img {
+      position: relative; width: 100%; height: 100%; display: block; will-change: transform;
+      animation: logoIn 1.8s var(--ease) both, spin 120s linear 1.8s infinite;
     }
-    .eyebrow { font-size: 12px; letter-spacing: .3em; color: var(--red); text-transform: uppercase; }
-    h1 { font-size: clamp(44px, 9vw, 96px); line-height: 1; letter-spacing: .06em; margin: 14px 0 6px; }
-    h1 .jp { display: block; font-size: .28em; letter-spacing: .5em; color: var(--muted); font-weight: 400; margin-top: 12px; }
-    .lede { max-width: 540px; margin: 20px auto 0; color: var(--muted); font-size: 18px; }
+    @keyframes logoIn { from { opacity: 0; transform: scale(.86) rotate(-25deg); } to { opacity: 1; transform: none; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes glow { from { opacity: .4; } to { opacity: 1; } }
+    .eyebrow { font-size: 12px; letter-spacing: .32em; color: var(--red); text-transform: uppercase; opacity: 0; animation: fadeUp 1s var(--ease) 1.6s forwards; }
+    h1 { font-size: clamp(48px, 10vw, 112px); line-height: 1; letter-spacing: .08em; margin: 16px 0 4px; font-weight: 700; }
+    h1 .ch { display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(18px); animation: chIn 1.2s var(--ease) forwards; }
+    @keyframes chIn { to { opacity: 1; filter: blur(0); transform: none; } }
+    .kana { display: block; font-size: clamp(13px, 1.6vw, 18px); letter-spacing: .8em; color: var(--muted); margin: 14px 0 0 .8em; opacity: 0; animation: fadeUp 1.4s var(--ease) 1.4s forwards; }
+    .tagline { font-size: clamp(20px, 2.6vw, 28px); margin-top: 34px; opacity: 0; animation: fadeUp 1.2s var(--ease) 1.9s forwards; }
+    .lede { max-width: 520px; margin: 10px auto 0; color: var(--muted); opacity: 0; animation: fadeUp 1.2s var(--ease) 2.2s forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .scroll-cue { position: absolute; bottom: 28px; left: 50%; width: 1px; height: 56px; background: linear-gradient(var(--line), transparent); overflow: hidden; opacity: 0; animation: fadeUp 1s 2.8s forwards; }
+    .scroll-cue::after { content: ""; position: absolute; left: -1px; width: 3px; height: 10px; border-radius: 2px; background: var(--red); animation: drop 2.4s ease-in-out infinite; }
+    @keyframes drop { from { top: -10px; } to { top: 56px; } }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; padding-bottom: 80px; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: 32px; display: flex; flex-direction: column; gap: 14px;
-      transition: border-color .2s, transform .2s;
+    /* ---------- katana divider ---------- */
+    .katana { position: relative; height: 1px; margin: 0 auto 80px; width: min(1120px, 100% - 48px); z-index: 2; }
+    .katana::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, var(--red) 20%, rgba(255,45,61,.6) 80%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease); }
+    .katana::after { content: ""; position: absolute; top: -2px; left: 0; width: 90px; height: 5px; border-radius: 50%; background: radial-gradient(#fff, rgba(255,255,255,0) 70%); opacity: 0; }
+    .katana.in::before { transform: scaleX(1); }
+    .katana.in::after { animation: glint 1.6s var(--ease) forwards; }
+    @keyframes glint { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 90px); opacity: 0; } }
+
+    /* ---------- reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- featured chat ---------- */
+    .section-label { font-size: 12px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; margin-bottom: 20px; }
+    .feature {
+      display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 52px;
+      position: relative; overflow: hidden;
     }
-    .card:hover { border-color: rgba(255,45,61,.5); transform: translateY(-2px); }
-    .tag { align-self: flex-start; font-size: 11px; letter-spacing: .15em; padding: 4px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
-    .card h2 { font-size: 28px; line-height: 1.15; }
+    .feature::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(255,45,61,.55), transparent 35%, transparent 65%, rgba(245,245,242,.18)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+    .tag { display: inline-block; font-size: 11px; letter-spacing: .15em; padding: 5px 12px; border-radius: 999px; background: var(--red-soft); color: var(--red); }
+    .feature h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.08; margin: 18px 0 14px; }
+    .feature h2 em { font-style: normal; color: var(--red); }
+    .feature > div > p { color: var(--muted); font-size: 17px; }
+    .points { list-style: none; padding: 0; margin: 28px 0 34px; display: grid; gap: 16px; }
+    .points li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+    .points svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.6; margin-top: 2px; }
+    .points b { display: block; font-weight: 500; }
+    .points span { color: var(--muted); font-size: 14.5px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 500; letter-spacing: .04em; box-shadow: 0 0 0 rgba(255,45,61,0); transition: box-shadow .4s, transform .4s var(--ease); }
+    .btn:hover { box-shadow: 0 8px 40px rgba(255,45,61,.45); transform: translateY(-2px); }
+    .btn i { font-style: normal; transition: transform .4s var(--ease); }
+    .btn:hover i { transform: translateX(4px); }
+
+    /* demo window */
+    .demo { background: rgba(0,0,0,.6); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 14.5px; }
+    .demo-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+    .demo-top .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--red); margin-right: 8px; box-shadow: 0 0 10px var(--red); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    .demo-body { height: 330px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; overflow: hidden; }
+    .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; background: #16161b; border: 1px solid var(--line); position: relative; animation: msgIn .5s var(--ease); }
+    .msg.me { align-self: flex-end; background: rgba(255,45,61,.12); border-color: rgba(255,45,61,.3); }
+    .msg .who { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 3px; }
+    .msg .burn { position: absolute; right: 10px; top: 8px; font-size: 10px; color: var(--red); }
+    .msg .c { display: inline-block; white-space: pre; transition: transform 1.1s var(--ease), opacity 1.1s var(--ease), color .4s; }
+    .msg.vanish { background: transparent; border-color: transparent; transition: background .8s .3s, border-color .8s .3s; }
+    .msg.vanish .who, .msg.vanish .burn { opacity: 0; transition: opacity .4s; }
+    .msg.gone { height: 0 !important; padding-block: 0; margin-top: -12px; opacity: 0; transition: all .5s var(--ease); }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(10px); } }
+    .typing { align-self: flex-start; color: var(--muted); font-size: 12px; height: 18px; }
+    .demo-foot { padding: 10px 16px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+
+    /* blog */
+    .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 28px 0 110px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 30px; display: flex; flex-direction: column; gap: 10px; transition: border-color .4s, transform .4s var(--ease), box-shadow .4s; }
+    .card:hover { border-color: rgba(255,45,61,.5); transform: translateY(-3px); box-shadow: 0 10px 50px rgba(255,45,61,.12); }
+    .card h3 { font-size: 24px; }
     .card p { color: var(--muted); }
-    .card .go { margin-top: auto; padding-top: 10px; font-size: 14px; color: var(--text); }
+    .card .go { margin-top: auto; padding-top: 6px; font-size: 14px; }
     .card .go span { color: var(--red); }
+    .quote { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 30px; }
+    .quote .jp { font-size: 30px; letter-spacing: .3em; color: rgba(245,245,242,.85); }
+    .quote p { color: var(--muted); font-size: 14px; }
 
-    footer { border-top: 1px solid var(--line); margin-top: auto; padding: 28px 0; font-size: 13px; color: var(--muted); }
+    footer { position: relative; z-index: 2; border-top: 1px solid var(--line); margin-top: auto; padding: 28px 0; font-size: 13px; color: var(--muted); }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
     footer .links { display: flex; gap: 20px; }
     footer a:hover { color: var(--text); }
 
-    @media (max-width: 560px) { nav { display: none; } .card { padding: 24px; } }
-    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+    @media (max-width: 860px) {
+      .feature { grid-template-columns: 1fr; padding: 30px 22px; gap: 34px; }
+      .demo-body { height: 290px; }
+    }
+    @media (max-width: 560px) { nav { gap: 16px; font-size: 12px; } .brand small { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      h1 .ch, .eyebrow, .kana, .tagline, .lede, .scroll-cue, .reveal { opacity: 1 !important; filter: none !important; transform: none !important; }
+      .katana::before { transform: none; }
+      #petals { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="bg ink" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"><canvas id="petals"></canvas></div>
+
   <header>
     <div class="wrap">
       <a class="brand" href="/" aria-label="NOKOSAI home">
-        <img src="/assets/logo.webp" alt="" width="30" height="30">
+        <img src="/assets/logo-96.webp" alt="" width="30" height="30">
         <span>NOKOSAI <small class="jp">ノコサイ</small></span>
       </a>
       <nav>
-        <a href="https://chat.nokosai.com">Chat</a>
+        <a href="#chat">Chat</a>
         <a href="https://blogs.nokosai.com">Blog</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <img src="/assets/logo.webp" alt="NOKOSAI logo — a white brush circle breaking into red shards" width="340" height="340">
+  <main>
+    <section class="hero wrap">
+      <div class="logo-wrap" id="logo"><img src="/assets/logo-680.webp" srcset="/assets/logo-360.webp 360w, /assets/logo-680.webp 680w" sizes="(max-width: 500px) 68vw, 340px" alt="NOKOSAI logo, a white brush circle breaking into red shards" width="340" height="340" fetchpriority="high" decoding="async"></div>
       <p class="eyebrow mono">Independent · Privacy-first</p>
-      <h1>NOKOSAI<span class="jp">ノコサイ</span></h1>
-      <p class="lede">Small, quiet things for the internet. Conversations that leave no trace, and writing that does.</p>
+      <h1 id="title" aria-label="NOKOSAI">NOKOSAI</h1>
+      <span class="kana jp">ノコサイ</span>
+      <p class="tagline">Some things are meant to vanish.</p>
+      <p class="lede">Quiet, private corners of the internet. Conversations that leave no trace.</p>
+      <span class="scroll-cue" aria-hidden="true"></span>
     </section>
 
-    <section class="grid" aria-label="Projects">
-      <a class="card" href="https://chat.nokosai.com">
-        <span class="tag mono">CHAT</span>
-        <h2>Your chat is never saved.</h2>
-        <p>End-to-end encrypted, zero-log chat. Say what you mean — it disappears when you leave.</p>
-        <span class="go mono"><span>»</span> chat.nokosai.com</span>
-      </a>
-      <a class="card" href="https://blogs.nokosai.com">
-        <span class="tag mono">BLOG</span>
-        <h2>Notes &amp; essays.</h2>
-        <p>Writing on building things, privacy, and design — from the person behind NOKOSAI.</p>
-        <span class="go mono"><span>»</span> blogs.nokosai.com</span>
-      </a>
+    <div class="katana" aria-hidden="true"></div>
+
+    <section class="wrap" id="chat">
+      <p class="section-label mono reveal">Featured · 01</p>
+      <div class="feature reveal">
+        <div>
+          <span class="tag mono">幽霊チャット · NOKOSAI CHAT</span>
+          <h2>Your chat is <em>never saved.</em></h2>
+          <p>A ghostly social space where thoughts glow for a day, conversations stay masked, and every word can burn away.</p>
+          <ul class="points">
+            <li><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <div><b>Encrypted in your browser</b><span>End-to-end encryption. The server only ever sees ciphertext.</span></div></li>
+            <li><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg>
+              <div><b>Burn timers</b><span>Messages self-destruct after 10s, 30s, 1m, or when you close the window.</span></div></li>
+            <li><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <div><b>Drop the Veil</b><span>Stay anonymous. Identities reveal only when you both choose to.</span></div></li>
+            <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 4"/></svg>
+              <div><b>The Void</b><span>Thoughts live for 24 hours, then drift into the dark — unless someone rescues them.</span></div></li>
+          </ul>
+          <a class="btn" href="https://chat.nokosai.com">Enter the void <i>→</i></a>
+        </div>
+
+        <div class="demo" aria-label="Animated example of messages burning away" role="img">
+          <div class="demo-top mono"><span><span class="dot"></span>#late-night</span><span>E2EE · 0 logs</span></div>
+          <div class="demo-body" id="demo"><div class="typing mono" id="typing"></div></div>
+          <div class="demo-foot mono">🔒 burn timer on · nothing is stored</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="more">
+        <a class="card reveal" href="https://blogs.nokosai.com">
+          <span class="tag mono" style="align-self:flex-start">BLOG</span>
+          <h3>Notes &amp; essays.</h3>
+          <p>Writing on building things, privacy, and design — from behind the veil.</p>
+          <span class="go mono"><span>»</span> blogs.nokosai.com</span>
+        </a>
+        <div class="card quote reveal">
+          <span class="jp">物の哀れ</span>
+          <p class="mono">mono no aware — the quiet beauty of things that don't last.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -159,6 +298,160 @@
       </div>
     </div>
   </footer>
-  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+
+  <script>
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // title letters
+    const t = document.getElementById('title');
+    if (!reduce) {
+      t.innerHTML = [...t.textContent].map((c, i) =>
+        `<span class="ch" aria-hidden="true" style="animation-delay:${.35 + i * .11}s">${c}</span>`).join('');
+    }
+
+    // reveal + katana
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .15 });
+    document.querySelectorAll('.reveal, .katana').forEach(el => io.observe(el));
+
+    if (reduce) { runDemo(true); return; }
+
+    // parallax: one rAF-batched update for mouse + scroll
+    const logo = document.getElementById('logo');
+    let mx = 0, my = 0, queued = false;
+    const apply = () => { queued = false; logo.style.transform = `translate3d(${mx * -14}px, ${my * -14 + scrollY * .15}px, 0)`; };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(apply); } };
+    if (matchMedia('(pointer: fine)').matches) {
+      addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; queue(); }, { passive: true });
+    }
+    addEventListener('scroll', queue, { passive: true });
+
+    // sakura petals: pre-rendered sprites, no per-frame filters
+    const conn = navigator.connection || {};
+    const lowEnd = conn.saveData || (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
+    const cv = document.getElementById('petals'), ctx = cv.getContext('2d', { alpha: true });
+    let W, H, dpr, petals = [], running = true, lastY = scrollY;
+    function sprite(sz, color, blur) {
+      const c = document.createElement('canvas'), pad = blur ? 4 : 1, s = sz;
+      c.width = c.height = Math.ceil((s + pad) * 2);
+      const g = c.getContext('2d');
+      if (blur) g.filter = 'blur(1.5px)';
+      g.translate(c.width / 2, c.height / 2);
+      g.beginPath(); g.moveTo(0, -s);
+      g.bezierCurveTo(s * .9, -s * .6, s * .7, s * .7, 0, s);
+      g.bezierCurveTo(-s * .7, s * .7, -s * .9, -s * .6, 0, -s);
+      g.fillStyle = color; g.fill();
+      return c;
+    }
+    let sprites;
+    function size() {
+      dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr);
+      sprites = { 1: sprite(8 * dpr, '#f3d6dc', false), 2: sprite(11 * dpr, '#ffc4d0', false), 3: sprite(15 * dpr, '#ffc4d0', true) };
+    }
+    function make(top) {
+      const z = Math.random() < .2 ? 3 : Math.random() < .5 ? 2 : 1;
+      return {
+        x: Math.random() * W, y: top ? -30 * dpr : Math.random() * H, z,
+        k: .7 + Math.random() * .5,
+        vy: (.25 + z * .22 + Math.random() * .2) * dpr,
+        sway: Math.random() * 6.28, swaySpeed: .006 + Math.random() * .01,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02,
+        flip: Math.random() * 6.28, a: .18 + z * .12
+      };
+    }
+    size();
+    petals = Array.from({ length: lowEnd ? 8 : innerWidth < 640 ? 12 : 22 }, () => make(false));
+    function tick() {
+      if (!running) return;
+      const dy = (scrollY - lastY) * dpr; lastY = scrollY;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (const p of petals) {
+        p.sway += p.swaySpeed; p.rot += p.vr; p.flip += .012;
+        p.y += p.vy - dy * p.z * .12;
+        p.x += Math.sin(p.sway) * .5 * dpr + .15 * dpr;
+        if (p.y > H + 30 * dpr || p.x > W + 30 * dpr) Object.assign(p, make(true));
+        if (p.y < -40 * dpr) p.y = H + 20 * dpr;
+        const sp = sprites[p.z], c = Math.cos(p.rot), sn = Math.sin(p.rot), sy = (Math.abs(Math.cos(p.flip)) * .7 + .3);
+        ctx.globalAlpha = p.a;
+        ctx.setTransform(c * p.k, sn * p.k, -sn * p.k * sy, c * p.k * sy, p.x + mx * p.z * -8 * dpr, p.y);
+        ctx.drawImage(sp, -sp.width / 2, -sp.height / 2);
+      }
+      requestAnimationFrame(tick);
+    }
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); });
+    document.addEventListener('visibilitychange', () => {
+      running = !document.hidden; if (running) { lastY = scrollY; requestAnimationFrame(tick); }
+    });
+    // start petals after first paint so they never delay loading
+    (window.requestIdleCallback || (f => setTimeout(f, 300)))(() => requestAnimationFrame(tick));
+
+    runDemo(false);
+
+    // vanishing message demo
+    function runDemo(still) {
+      const box = document.getElementById('demo'), typing = document.getElementById('typing');
+      const script = [
+        ['ghost_382', 'can\u2019t sleep again. the void is quiet tonight', false, 10],
+        ['you', 'same. nice to talk without it following me', true, 10],
+        ['ghost_382', 'that\u2019s the point. say anything', false, 30],
+        ['you', 'okay — here\u2019s something I\u2019ve never told anyone…', true, 10],
+        ['ghost_382', 'and now it\u2019s gone. like it should be.', false, 30],
+      ];
+      let i = 0, visible = false, busy = false;
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !busy) loop(); }, { threshold: .3 }).observe(box);
+
+      function add([who, text, me, burn]) {
+        const m = document.createElement('div');
+        m.className = 'msg' + (me ? ' me' : '');
+        m.innerHTML = `<span class="who mono">${who}</span><span class="burn mono">🔥 ${burn}s</span><span class="t"></span>`;
+        m.querySelector('.t').innerHTML = text.split(' ').map(w => `<span style="white-space:nowrap">${[...w].map(c => `<span class="c">${c}</span>`).join('')}</span>`).join(' ');
+        box.insertBefore(m, typing);
+        return m;
+      }
+      async function burnAway(m) {
+        m.classList.add('vanish');
+        if (still) { m.style.transition = 'opacity .8s'; m.style.opacity = 0; }
+        else m.querySelectorAll('.c').forEach((c, k) => {
+          const dx = 20 + Math.random() * 70, dy = -10 - Math.random() * 50;
+          setTimeout(() => {
+            c.style.color = '#ff2d3d';
+            c.style.transform = `translate(${dx}px, ${dy}px) rotate(${(Math.random() - .5) * 140}deg) scale(.4)`;
+            c.style.opacity = 0;
+          }, k * 14);
+        });
+        await sleep(1300);
+        m.style.height = m.offsetHeight + 'px'; m.offsetHeight;
+        m.classList.add('gone');
+        await sleep(500); m.remove();
+      }
+      async function loop() {
+        busy = true;
+        while (visible) {
+          const line = script[i % script.length];
+          typing.textContent = line[2] ? '' : `${line[0]} is typing…`;
+          await sleep(line[2] ? 600 : 1100);
+          typing.textContent = '';
+          const m = add(line);
+          const old = box.querySelectorAll('.msg:not(.vanish)');
+          if (old.length > 3) burnAway(old[0]);
+          await sleep(1700);
+          if (i % script.length === script.length - 1) {
+            await sleep(800);
+            for (const x of box.querySelectorAll('.msg:not(.vanish)')) { burnAway(x); await sleep(260); }
+            await sleep(1600);
+          }
+          i++;
+        }
+        busy = false;
+      }
+    }
+  })();
+  </script>
 </body>
 </html>
